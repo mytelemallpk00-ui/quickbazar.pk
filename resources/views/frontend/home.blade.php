@@ -124,8 +124,8 @@ class="lumiere-v2 qh-home bg-[#f4f7f6] text-gray-800 font-sans antialiased min-h
         @php
             $spot = $dealProducts[0] ?? [];
             $spotName = (string) ($dealBanner['title'] ?? $spot['name'] ?? 'Weekly spotlight');
-            $spotWide = asset('images/deals-week-wide.jpg');
-            $spotTall = asset('images/deals-week-tall.jpg');
+            $spotWide = asset('images/deals-week-wide-2.jpg');
+            $spotTall = asset('images/deals-week-tall-2.jpg');
             $spotUrl = $dealBanner['url'] ?? ($spot['url'] ?? '/collections');
             $spotSave = (int) ($spot['save_percent'] ?? 0);
             $spotPrice = trim((string) ($spot['price'] ?? ''));
