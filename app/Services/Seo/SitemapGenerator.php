@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProgrammaticSeoLanding;
 use App\Support\SeoAutomationSettings;
+use App\Support\SlugNormalizer;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 
@@ -88,11 +89,12 @@ class SitemapGenerator
         if (! empty($settings['sitemap_include_products']) && Schema::hasTable('products')) {
             Product::query()->orderBy('id')->chunk(500, function ($products) use (&$urls, $base): void {
                 foreach ($products as $product) {
-                    if (! filled($product->slug)) {
+                    $slug = SlugNormalizer::clean((string) $product->slug);
+                    if ($slug === '') {
                         continue;
                     }
                     $urls[] = $this->entry(
-                        $base.route('product.show', $product, false),
+                        $base.'/products/'.$slug,
                         $product->updated_at ?? now(),
                         'weekly',
                         '0.8'
@@ -122,11 +124,12 @@ class SitemapGenerator
 
             if (Schema::hasTable('categories')) {
                 Category::query()->where('is_active', true)->orderBy('sort_order')->each(function (Category $category) use (&$urls, $base): void {
-                    if (! filled($category->slug)) {
+                    $slug = SlugNormalizer::clean((string) $category->slug);
+                    if ($slug === '') {
                         return;
                     }
                     $urls[] = $this->entry(
-                        $base.route('collections', ['cat' => $category->slug], false),
+                        $base.'/collections?cat='.$slug,
                         $category->updated_at ?? now(),
                         'weekly',
                         '0.7'
@@ -136,11 +139,12 @@ class SitemapGenerator
 
             if (Schema::hasTable('blog_posts')) {
                 BlogPost::query()->orderBy('id')->each(function (BlogPost $post) use (&$urls, $base): void {
-                    if (! filled($post->slug)) {
+                    $slug = SlugNormalizer::clean((string) $post->slug);
+                    if ($slug === '') {
                         return;
                     }
                     $urls[] = $this->entry(
-                        $base.route('blog.show', $post, false),
+                        $base.'/blog/'.$slug,
                         $post->updated_at ?? now(),
                         'monthly',
                         '0.6'
