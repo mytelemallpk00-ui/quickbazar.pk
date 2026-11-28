@@ -27,7 +27,7 @@ class ReviewSettings extends Page implements HasForms
 
     protected static ?string $navigationLabel = 'Review settings';
 
-    protected static ?string $navigationGroup = 'Customer Reviews';
+    protected static ?string $navigationGroup = 'Reviews';
 
     protected static ?int $navigationSort = 2;
 

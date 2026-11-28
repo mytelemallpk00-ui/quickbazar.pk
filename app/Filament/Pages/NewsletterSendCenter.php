@@ -32,6 +32,11 @@ class NewsletterSendCenter extends Page implements HasForms
     use AuthorizesAdminPage;
     use InteractsWithForms;
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
     protected static function adminPermissionModule(): string
     {
         return AdminPermissions::CONTENT;

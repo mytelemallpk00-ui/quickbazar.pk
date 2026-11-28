@@ -40,8 +40,7 @@ class SitemapGenerator
         foreach ($chunks as $index => $chunk) {
             $part = $index + 1;
             $filename = sprintf('sitemap-%04d.xml', $part);
-            $path = public_path($filename);
-            file_put_contents($path, $this->wrapUrlSet($chunk));
+            $this->publish($filename, $this->wrapUrlSet($chunk));
             $written++;
 
             $indexEntries[] = [
@@ -50,15 +49,16 @@ class SitemapGenerator
             ];
         }
 
-        file_put_contents(public_path(self::INDEX_FILENAME), $this->wrapSitemapIndex($indexEntries));
+        $this->publish(self::INDEX_FILENAME, $this->wrapSitemapIndex($indexEntries));
         $written++;
 
         // Legacy single-file URL (Search Console bookmarks) — mirror when only one part.
         if (count($chunks) === 1) {
-            file_put_contents(public_path('sitemap.xml'), $this->wrapUrlSet($chunks[0]));
+            $this->publish('sitemap.xml', $this->wrapUrlSet($chunks[0]));
             $written++;
         } else {
             $this->removeIfExists(public_path('sitemap.xml'));
+            $this->removeIfExists(base_path('public_html/sitemap.xml'));
         }
 
         return $written;
@@ -154,11 +154,34 @@ class SitemapGenerator
 
     protected function purgeStaleSitemapFiles(): void
     {
-        foreach (glob(public_path('sitemap-*.xml')) ?: [] as $path) {
-            if (is_file($path)) {
-                @unlink($path);
+        foreach ([public_path(), base_path('public_html')] as $directory) {
+            if (! is_dir($directory)) {
+                continue;
+            }
+            foreach (glob($directory.DIRECTORY_SEPARATOR.'sitemap-*.xml') ?: [] as $path) {
+                if (is_file($path)) {
+                    @unlink($path);
+                }
             }
         }
+    }
+
+    protected function publish(string $filename, string $contents): void
+    {
+        $this->put(public_path($filename), $contents);
+        $mirror = base_path('public_html');
+        if (is_dir($mirror)) {
+            $this->put($mirror.DIRECTORY_SEPARATOR.$filename, $contents);
+        }
+    }
+
+    protected function put(string $path, string $contents): void
+    {
+        $directory = dirname($path);
+        if (! is_dir($directory)) {
+            return;
+        }
+        file_put_contents($path, $contents);
     }
 
     protected function removeIfExists(string $path): void

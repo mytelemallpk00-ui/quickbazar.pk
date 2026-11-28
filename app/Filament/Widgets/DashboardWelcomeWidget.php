@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets;
 
+use App\Models\Product;
 use App\Support\AdminStoreAnalytics;
 use Filament\Widgets\Widget;
 
@@ -23,5 +24,10 @@ class DashboardWelcomeWidget extends Widget
     public function getPeriodAnalyticsProperty(): array
     {
         return AdminStoreAnalytics::dashboard('30d');
+    }
+
+    public function getProductCountProperty(): int
+    {
+        return Product::query()->count();
     }
 }

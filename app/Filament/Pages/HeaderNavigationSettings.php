@@ -34,7 +34,7 @@ class HeaderNavigationSettings extends Page implements HasForms
 
     protected static ?string $navigationLabel = 'Header menu';
 
-    protected static ?string $navigationGroup = 'Categories';
+    protected static ?string $navigationGroup = 'Catalog';
 
     protected static ?int $navigationSort = 0;
 

@@ -87,6 +87,9 @@ echo "==> Laravel caches"
 
 echo "==> Sitemap"
 "${PHP_BIN}" artisan seo:generate-sitemap
+if [[ -d public_html ]]; then
+    cp -f public/sitemap.xml public/sitemap_index.xml public/sitemap-*.xml public_html/ 2>/dev/null || true
+fi
 
 echo "==> Permissions"
 chmod -R 755 storage bootstrap/cache public_html

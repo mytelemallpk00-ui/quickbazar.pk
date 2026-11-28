@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\AssignsPublicSlug;
 use App\Models\Concerns\HasSeoMeta;
 use App\Support\ProductFaqGenerator;
 use Illuminate\Database\Eloquent\Model;
@@ -13,7 +14,13 @@ use Illuminate\Support\Str;
 
 class Product extends Model
 {
+    use AssignsPublicSlug;
     use HasSeoMeta;
+
+    public function publicSlugKind(): string
+    {
+        return 'product';
+    }
 
     protected $fillable = [
         'category_id',
@@ -134,10 +141,6 @@ class Product extends Model
                 if ($name) {
                     $product->category = $name;
                 }
-            }
-
-            if (blank($product->slug) && filled($product->name)) {
-                $product->slug = Str::slug($product->name);
             }
 
             if (

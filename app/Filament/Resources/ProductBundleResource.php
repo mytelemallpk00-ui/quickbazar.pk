@@ -33,9 +33,9 @@ class ProductBundleResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-squares-plus';
 
-    protected static ?string $navigationGroup = 'Bundle deals';
+    protected static ?string $navigationGroup = 'Catalog';
 
-    protected static ?string $navigationLabel = 'All bundle deals';
+    protected static ?string $navigationLabel = 'Bundle deals';
 
     protected static ?int $navigationSort = 1;
 

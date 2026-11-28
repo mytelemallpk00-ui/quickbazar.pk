@@ -26,7 +26,7 @@ class AdminDashboard extends Dashboard
         ];
     }
 
-    protected static ?string $navigationGroup = 'Overview';
+    protected static ?string $navigationGroup = 'Store';
 
     protected static ?string $navigationIcon = 'heroicon-o-home';
 

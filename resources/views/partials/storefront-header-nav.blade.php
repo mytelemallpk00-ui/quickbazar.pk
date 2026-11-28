@@ -19,24 +19,18 @@
                     @if ($columns === [])
                         <p class="text-sm text-slate-500">Add categories under Admin → Header menu to fill this panel.</p>
                     @else
-                        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        <div class="qb-cat-row">
                             @foreach ($columns as $column)
-                                <div>
-                                    <a href="{{ $column['url'] }}" class="mb-3 flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-wide text-slate-900">
-                                        <i data-lucide="{{ $column['icon'] }}" class="h-4 w-4 {{ $column['icon_color'] }}"></i>
-                                        {{ $column['title'] }}
-                                    </a>
-                                    <ul class="space-y-1">
-                                        @foreach ($column['links'] as $link)
-                                            <li>
-                                                <a href="{{ $link['url'] }}" class="flex items-center gap-2 rounded-lg px-1 py-1.5 text-sm font-semibold text-slate-600 hover:bg-orange-50 hover:text-slate-900">
-                                                    <i data-lucide="{{ $column['icon'] }}" class="h-3.5 w-3.5 {{ $column['icon_color'] }}"></i>
-                                                    {{ $link['label'] }}
-                                                </a>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
+                                <a href="{{ $column['url'] }}" class="qb-cat-tile">
+                                    <span class="qb-cat-tile-media">
+                                        @if (filled($column['image_url'] ?? null))
+                                            <img src="{{ $column['image_url'] }}" alt="" width="72" height="72" loading="lazy" decoding="async">
+                                        @else
+                                            <i data-lucide="{{ $column['icon'] }}" class="h-5 w-5 {{ $column['icon_color'] }}"></i>
+                                        @endif
+                                    </span>
+                                    <span class="qb-cat-tile-name">{{ $column['title'] }}</span>
+                                </a>
                             @endforeach
                         </div>
                     @endif

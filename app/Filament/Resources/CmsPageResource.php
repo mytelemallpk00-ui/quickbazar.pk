@@ -19,6 +19,11 @@ class CmsPageResource extends Resource
 {
     use AuthorizesAdminAccess;
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
     protected static function adminPermissionModule(): string
     {
         return AdminPermissions::CONTENT;

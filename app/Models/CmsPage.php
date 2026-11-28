@@ -2,13 +2,19 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\AssignsPublicSlug;
 use App\Models\Concerns\HasSeoMeta;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
 
 class CmsPage extends Model
 {
+    use AssignsPublicSlug;
     use HasSeoMeta;
+
+    public function publicSlugKind(): string
+    {
+        return 'cms';
+    }
 
     public const TYPE_GENERIC = 'generic';
 
@@ -45,15 +51,6 @@ class CmsPage extends Model
             'sections' => 'array',
             'is_published' => 'boolean',
         ];
-    }
-
-    protected static function booted(): void
-    {
-        static::saving(function (CmsPage $page): void {
-            if (blank($page->slug)) {
-                $page->slug = Str::slug($page->title);
-            }
-        });
     }
 
     public function getRouteKeyName(): string

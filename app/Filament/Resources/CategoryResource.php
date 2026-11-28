@@ -8,6 +8,7 @@ use App\Support\AdminPermissions;
 use App\Filament\Forms\SeoSection;
 use App\Filament\Resources\CategoryResource\Pages;
 use App\Models\Category;
+use App\Support\SlugNormalizer;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -27,9 +28,9 @@ class CategoryResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-tag';
 
-    protected static ?string $navigationGroup = 'Categories';
+    protected static ?string $navigationGroup = 'Catalog';
 
-    protected static ?string $navigationLabel = 'All categories';
+    protected static ?string $navigationLabel = 'Categories';
 
     protected static ?int $navigationSort = 2;
 
@@ -42,7 +43,11 @@ class CategoryResource extends Resource
                         Forms\Components\Tabs\Tab::make('Details')
                             ->schema([
                                 Forms\Components\TextInput::make('name')->required()->live(onBlur: true),
-                                Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true),
+                                Forms\Components\TextInput::make('slug')
+                                    ->required()
+                                    ->unique(ignoreRecord: true)
+                                    ->dehydrateStateUsing(fn (?string $state): string => SlugNormalizer::clean($state) ?: (string) $state)
+                                    ->helperText('Lowercase words with hyphens. Spaces are removed on save.'),
                                 Forms\Components\Textarea::make('description')->rows(4)->columnSpanFull(),
                                 AdminImageUpload::make('image_url', AdminImageUpload::PRESET_CATEGORY)
                                     ->label('Category image'),

@@ -261,8 +261,54 @@ main .max-w-\[90rem\] {
 }
 .qb-mega-card {
     background: #fff;
-    border-top: 3px solid var(--qb-orange, #f97316);
+    border-top: 3px solid var(--qb-blue, #0054F0);
     box-shadow: 0 24px 50px rgba(15, 23, 42, 0.18);
+}
+.qb-cat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.qb-cat-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    width: 7.1rem;
+    padding: 0.7rem 0.4rem 0.75rem;
+    border: 1px solid #e6eef8;
+    border-radius: 0.9rem;
+    background: #fff;
+    color: #0f172a;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.qb-cat-tile:hover {
+    border-color: #0054F0;
+    box-shadow: 0 10px 24px rgba(0, 84, 240, 0.12);
+    transform: translateY(-2px);
+}
+.qb-cat-tile-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.35rem;
+    height: 3.35rem;
+    overflow: hidden;
+    border-radius: 0.8rem;
+    background: #f3f7ff;
+    color: #0054F0;
+}
+.qb-cat-tile-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.qb-cat-tile-name {
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.25;
 }
 @media (min-width: 1024px) {
     #storefront-category-strip,
@@ -287,7 +333,7 @@ main .max-w-\[90rem\] {
     #storefront-category-strip [data-nav-dropdown="collections"] .qb-collections-menu {
         left: 0;
         right: auto;
-        width: min(46rem, calc(100vw - 2rem));
+        width: min(72rem, calc(100vw - 2rem));
         max-width: calc(100vw - 2rem);
         padding: 0.35rem 0 0;
         z-index: 40;

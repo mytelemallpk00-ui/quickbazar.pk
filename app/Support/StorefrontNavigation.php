@@ -164,20 +164,17 @@ class StorefrontNavigation
     /** @return array<string, mixed> */
     protected static function categoryToColumn(Category $category): array
     {
-        $links = $category->resolvedNavLinks();
-        if ($links === []) {
-            $links = [
-                ['label' => 'Shop all '.$category->displayNavLabel(), 'url' => $category->collectionsUrl()],
-            ];
-        }
+        $title = $category->displayNavLabel();
+        $url = $category->collectionsUrl();
+        $image = trim((string) ($category->image_url ?? ''));
 
         return [
-            'title' => $category->displayNavLabel(),
+            'title' => $title,
             'icon' => $category->iconName(),
             'icon_color' => $category->nav_icon_color ?: 'text-beautage-pink',
             'description' => Str::limit(strip_tags((string) ($category->description ?? '')), 100),
-            'links' => array_slice($links, 0, 5),
-            'url' => $category->collectionsUrl(),
+            'image_url' => $image !== '' ? SiteSettings::mediaUrl($image, '') : '',
+            'url' => $url,
         ];
     }
 

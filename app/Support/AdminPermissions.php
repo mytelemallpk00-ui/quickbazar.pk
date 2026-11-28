@@ -30,7 +30,7 @@ class AdminPermissions
             self::CATEGORIES => 'Categories & navigation',
             self::CATALOG => 'Catalog (products)',
             self::BUNDLES => 'Bundle deals',
-            self::CONTENT => 'Content (pages, blog, careers, partner hub)',
+            self::CONTENT => 'Content (blog and newsletter)',
             self::ORDERS => 'Orders',
             self::REVIEWS => 'Customer reviews',
             self::SETTINGS => 'Site settings (theme, homepage, SEO, analytics — not user management)',

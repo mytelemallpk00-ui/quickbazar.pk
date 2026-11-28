@@ -17,6 +17,11 @@ class PartnerEvents extends Page implements HasForms
     use InteractsWithForms;
     use ManagesStorefrontCmsPage;
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
     protected static function adminPermissionModule(): string
     {
         return AdminPermissions::CONTENT;

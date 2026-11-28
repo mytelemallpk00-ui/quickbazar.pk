@@ -30,9 +30,9 @@ class ProductReviewResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
-    protected static ?string $navigationGroup = 'Customer Reviews';
+    protected static ?string $navigationGroup = 'Reviews';
 
-    protected static ?string $navigationLabel = 'All reviews';
+    protected static ?string $navigationLabel = 'Reviews';
 
     protected static ?int $navigationSort = 1;
 

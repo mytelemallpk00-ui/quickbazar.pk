@@ -36,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
         FilamentAsset::register([
             Css::make(
                 'beautage-admin-theme',
-                asset('css/filament-beautage-admin.css?v=2026112301'),
+                asset('css/filament-beautage-admin.css?v=2026112802'),
             ),
             Css::make(
                 'shop-pakistan-admin-login',
@@ -98,13 +98,11 @@ class AdminPanelProvider extends PanelProvider
                 ])->render(),
             )
             ->navigationGroups([
-                NavigationGroup::make()->label('Overview')->icon('heroicon-o-home'),
-                NavigationGroup::make()->label('Categories')->icon('heroicon-o-tag'),
+                NavigationGroup::make()->label('Store')->icon('heroicon-o-home'),
                 NavigationGroup::make()->label('Catalog')->icon('heroicon-o-shopping-bag'),
-                NavigationGroup::make()->label('Bundle deals')->icon('heroicon-o-squares-plus'),
-                NavigationGroup::make()->label('Content')->icon('heroicon-o-document-text'),
                 NavigationGroup::make()->label('Orders')->icon('heroicon-o-shopping-cart'),
-                NavigationGroup::make()->label('Customer Reviews')->icon('heroicon-o-star'),
+                NavigationGroup::make()->label('Content')->icon('heroicon-o-document-text'),
+                NavigationGroup::make()->label('Reviews')->icon('heroicon-o-star'),
                 NavigationGroup::make()->label('Settings')->icon('heroicon-o-cog-6-tooth'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')

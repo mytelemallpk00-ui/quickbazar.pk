@@ -10,6 +10,7 @@ use App\Filament\Resources\ProductResource\Pages;
 use App\Filament\Resources\ProductResource\RelationManagers\ProductReviewsRelationManager;
 use App\Models\Category;
 use App\Models\Product;
+use App\Support\SlugNormalizer;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -49,7 +50,11 @@ class ProductResource extends Resource
                                     ->content(new \Illuminate\Support\HtmlString('<div class="beautage-product-form-divider"><span>Product details</span></div>'))
                                     ->columnSpanFull(),
                                 Forms\Components\TextInput::make('name')->required()->live(onBlur: true),
-                                Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true),
+                                Forms\Components\TextInput::make('slug')
+                                    ->required()
+                                    ->unique(ignoreRecord: true)
+                                    ->dehydrateStateUsing(fn (?string $state): string => SlugNormalizer::clean($state) ?: (string) $state)
+                                    ->helperText('Lowercase words with hyphens. Spaces and %20 are rewritten on save.'),
                                 Forms\Components\Select::make('category_id')
                                     ->label('Category')
                                     ->options(fn () => Category::query()->orderBy('name')->pluck('name', 'id'))

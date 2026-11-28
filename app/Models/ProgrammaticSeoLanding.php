@@ -2,11 +2,19 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\AssignsPublicSlug;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ProgrammaticSeoLanding extends Model
 {
+    use AssignsPublicSlug;
+
+    public function publicSlugKind(): string
+    {
+        return 'pseo';
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

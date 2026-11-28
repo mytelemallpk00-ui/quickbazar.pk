@@ -2,12 +2,19 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\AssignsPublicSlug;
 use App\Models\Concerns\HasSeoMeta;
 use Illuminate\Database\Eloquent\Model;
 
 class BlogPost extends Model
 {
+    use AssignsPublicSlug;
     use HasSeoMeta;
+
+    public function publicSlugKind(): string
+    {
+        return 'blog';
+    }
 
     protected $fillable = [
         'slug',

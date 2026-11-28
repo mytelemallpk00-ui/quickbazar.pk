@@ -1,6 +1,6 @@
 ﻿/* Quick Bazar admin — dashboard analytics */
 .beautage-store-analytics-widget {
-    --ba-purple: #5e1f70;
+    --ba-purple: #0054F0;
     --ba-purple-soft: rgba(94, 31, 112, 0.08);
     --ba-indigo: #6366f1;
     --ba-emerald: #10b981;
@@ -277,7 +277,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--ba-purple), #e025a8);
+    background: linear-gradient(90deg, #0054F0, #0039B5);
 }
 
 .beautage-metric-card--traffic::before {
@@ -363,10 +363,10 @@
     position: relative;
     overflow: hidden;
     border-radius: 1rem;
-    border: 1px solid rgba(94, 31, 112, 0.14);
-    background: linear-gradient(125deg, #3d1450 0%, #5e1f70 42%, #7c2d8a 100%);
+    border: 1px solid rgba(0, 57, 181, 0.18);
+    background: linear-gradient(125deg, #0039B5 0%, #0054F0 58%, #1a6bff 100%);
     padding: 1.5rem 1.5rem 1.35rem;
-    box-shadow: 0 12px 40px rgba(94, 31, 112, 0.22);
+    box-shadow: 0 12px 40px rgba(0, 57, 181, 0.22);
 }
 
 .beautage-saas-hero-glow {
@@ -377,7 +377,7 @@
     width: 320px;
     height: 320px;
     border-radius: 9999px;
-    background: radial-gradient(circle, rgba(224, 37, 168, 0.35) 0%, transparent 68%);
+    background: radial-gradient(circle, rgba(240, 36, 36, 0.32) 0%, transparent 68%);
 }
 
 .beautage-saas-hero-grid {
@@ -462,12 +462,12 @@
 
 .beautage-saas-btn--white {
     background: #fff;
-    color: #5e1f70;
+    color: #0039B5;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
 .beautage-saas-btn--white:hover {
-    background: #faf5fc;
+    background: #eef4ff;
 }
 
 .beautage-saas-btn--ghost {
@@ -511,9 +511,9 @@
     }
 }
 
-@media (min-width: 1280px) {
-    .beautage-dash-kpi-grid {
-        grid-template-columns: repeat(4, 1fr);
+@media (min-width: 1024px) {
+    .beautage-dash-kpi-grid--store {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -522,16 +522,16 @@
     align-items: flex-start;
     gap: 0.85rem;
     border-radius: 0.875rem;
-    border: 1px solid rgba(94, 31, 112, 0.1);
+    border: 1px solid rgba(0, 84, 240, 0.1);
     background: #fff;
     padding: 1rem 1.1rem;
-    box-shadow: 0 2px 10px rgba(94, 31, 112, 0.04);
+    box-shadow: 0 2px 10px rgba(0, 84, 240, 0.04);
     transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .beautage-dash-kpi:hover {
-    border-color: rgba(94, 31, 112, 0.18);
-    box-shadow: 0 6px 20px rgba(94, 31, 112, 0.08);
+    border-color: rgba(0, 84, 240, 0.22);
+    box-shadow: 0 6px 20px rgba(0, 84, 240, 0.08);
 }
 
 .dark .beautage-dash-kpi {
@@ -550,18 +550,18 @@
 }
 
 .beautage-dash-kpi-icon--sales {
-    background: rgba(94, 31, 112, 0.1);
-    color: #5e1f70;
+    background: rgba(0, 84, 240, 0.1);
+    color: #0054F0;
 }
 
 .beautage-dash-kpi-icon--traffic {
-    background: rgba(99, 102, 241, 0.12);
-    color: #6366f1;
+    background: rgba(0, 57, 181, 0.1);
+    color: #0039B5;
 }
 
 .beautage-dash-kpi-icon--period {
-    background: rgba(224, 37, 168, 0.1);
-    color: #c026d3;
+    background: rgba(240, 36, 36, 0.1);
+    color: #F02424;
 }
 
 .beautage-dash-kpi-icon--live {
@@ -676,8 +676,8 @@
     margin: 0;
     padding: 1rem 1.05rem 1.1rem;
     border-radius: 0.875rem;
-    border: 1px solid rgba(94, 31, 112, 0.08);
-    background: rgba(250, 248, 252, 0.65);
+    border: 1px solid rgba(0, 84, 240, 0.08);
+    background: #f7faff;
 }
 
 .dark .beautage-dash-link-group--cell {
@@ -694,11 +694,11 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #5e1f70;
+    color: #0039B5;
 }
 
 .dark .beautage-dash-link-group-title {
-    color: #e9d5ff;
+    color: #93c5fd;
 }
 
 .beautage-dashboard-mgmt-widget .beautage-admin-quicklinks {
@@ -722,16 +722,16 @@
     flex-direction: column;
     gap: 0.35rem;
     border-radius: 0.75rem;
-    border: 1px solid rgba(94, 31, 112, 0.1);
-    background: linear-gradient(180deg, #fdfcfe 0%, #f8f4fb 100%);
+    border: 1px solid rgba(0, 84, 240, 0.1);
+    background: #fff;
     padding: 0.95rem 1rem;
     text-decoration: none;
     transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .beautage-admin-quicklink:hover {
-    border-color: rgba(94, 31, 112, 0.28);
-    box-shadow: 0 8px 24px rgba(94, 31, 112, 0.1);
+    border-color: rgba(0, 84, 240, 0.35);
+    box-shadow: 0 8px 24px rgba(0, 84, 240, 0.1);
     transform: translateY(-2px);
 }
 
@@ -743,11 +743,11 @@
 .beautage-admin-quicklink-icon {
     width: 1.35rem;
     height: 1.35rem;
-    color: #5e1f70;
+    color: #0054F0;
 }
 
 .dark .beautage-admin-quicklink-icon {
-    color: #d8b4fe;
+    color: #93c5fd;
 }
 
 .beautage-admin-quicklink-title {

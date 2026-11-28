@@ -36,7 +36,7 @@ class="lumiere-v2 qh-home bg-[#f4f7f6] text-gray-800 font-sans antialiased min-h
 @endpush
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/qb-home.css') }}?v=2026111702">
+<link rel="stylesheet" href="{{ asset('css/qb-home.css') }}?v=2026112803">
 @endpush
 
 @section('content')
@@ -121,12 +121,27 @@ class="lumiere-v2 qh-home bg-[#f4f7f6] text-gray-800 font-sans antialiased min-h
             <h2 id="home-deals-title">{{ $weeklyDeals['title'] ?? 'Deals of the Week' }}</h2>
             <a class="qh-text-link" href="{{ url($weeklyDeals['view_url'] ?? '/exclusive-offers') }}">{{ $weeklyDeals['view_label'] ?? 'View all' }}</a>
         </div>
+        @php
+            $spot = $dealProducts[0] ?? [];
+            $spotName = (string) ($dealBanner['title'] ?? $spot['name'] ?? 'Weekly spotlight');
+            $spotImage = $dealBanner['image_url'] ?? ($spot['image_url'] ?? $placeholder);
+            $spotUrl = $dealBanner['url'] ?? ($spot['url'] ?? '/collections');
+            $spotSave = (int) ($spot['save_percent'] ?? 0);
+            $spotPrice = trim((string) ($spot['price'] ?? ''));
+            $spotOld = trim((string) ($spot['old_price'] ?? ''));
+        @endphp
         <div class="qh-deals">
-            <a class="qh-deals-banner" href="{{ url($dealBanner['url'] ?? '/collections') }}">
-                <img src="{{ $dealBanner['image_url'] ?? $placeholder }}" alt="{{ $dealBanner['title'] ?? 'Weekly spotlight' }}" width="720" height="960" loading="lazy" decoding="async">
-                <span>
-                    <small>{{ $dealBanner['kicker'] ?? 'Featured' }}</small>
-                    <strong>{{ $dealBanner['title'] ?? 'Weekly spotlight picks' }}</strong>
+            <a class="qh-deals-banner" href="{{ url($spotUrl) }}">
+                <span class="qh-deals-banner-flag">{{ $spotSave > 0 ? 'Save '.$spotSave.'%' : 'This week' }}</span>
+                <span class="qh-deals-banner-stage">
+                    <img src="{{ $spotImage ?: $placeholder }}" alt="{{ $spotName }}" width="720" height="960" loading="lazy" decoding="async">
+                </span>
+                <span class="qh-deals-banner-copy">
+                    <small>{{ $dealBanner['kicker'] ?? 'Deal of the week' }}</small>
+                    <strong>{{ $spotName }}</strong>
+                    @if ($spotPrice !== '')
+                        <em>{{ $spotPrice }}@if ($spotOld !== '') <s>{{ $spotOld }}</s>@endif</em>
+                    @endif
                 </span>
             </a>
             <div class="qh-deals-panel">

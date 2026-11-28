@@ -2,14 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\AssignsPublicSlug;
 use App\Models\Concerns\HasSeoMeta;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Str;
 
 class Category extends Model
 {
+    use AssignsPublicSlug;
     use HasSeoMeta;
+
+    public function publicSlugKind(): string
+    {
+        return 'category';
+    }
 
     protected $fillable = [
         'name',
@@ -67,15 +73,6 @@ class Category extends Model
         return $this->icon ?: 'tag';
     }
 
-    protected static function booted(): void
-    {
-        static::saving(function (Category $category): void {
-            if (blank($category->slug) && filled($category->name)) {
-                $category->slug = Str::slug($category->name);
-            }
-        });
-    }
-
     /** @return array<int, array{label: string, url: string}> */
     public function resolvedNavLinks(): array
     {
@@ -93,13 +90,6 @@ class Category extends Model
             }
 
             $links[] = ['label' => $label, 'url' => $url];
-        }
-
-        if ($links === []) {
-            $links[] = [
-                'label' => 'Shop '.$this->name,
-                'url' => $this->collectionsUrl(),
-            ];
         }
 
         return $links;

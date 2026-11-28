@@ -8,6 +8,7 @@ use App\Support\AdminPermissions;
 use App\Filament\Forms\SeoSection;
 use App\Filament\Resources\BlogPostResource\Pages;
 use App\Models\BlogPost;
+use App\Support\SlugNormalizer;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -29,7 +30,7 @@ class BlogPostResource extends Resource
 
     protected static ?string $navigationGroup = 'Content';
 
-    protected static ?string $navigationLabel = 'Blog posts';
+    protected static ?string $navigationLabel = 'Blog';
 
     protected static ?int $navigationSort = 3;
 
@@ -42,7 +43,11 @@ class BlogPostResource extends Resource
                         Forms\Components\Tabs\Tab::make('Article')
                             ->schema([
                                 Forms\Components\TextInput::make('title')->required()->live(onBlur: true),
-                                Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true),
+                                Forms\Components\TextInput::make('slug')
+                                    ->required()
+                                    ->unique(ignoreRecord: true)
+                                    ->dehydrateStateUsing(fn (?string $state): string => SlugNormalizer::clean($state) ?: (string) $state)
+                                    ->helperText('Lowercase words with hyphens. Spaces and %20 are rewritten on save.'),
                                 Forms\Components\TextInput::make('category'),
                                 Forms\Components\TextInput::make('read_time')->label('Read time')->placeholder('5 min read'),
                                 Forms\Components\DatePicker::make('published_at'),

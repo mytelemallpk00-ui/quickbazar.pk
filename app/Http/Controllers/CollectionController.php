@@ -5,12 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use App\Support\Seo\FacetedSeoResolver;
+use App\Models\SlugRedirect;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class CollectionController extends Controller
 {
-    public function __invoke(Request $request): View
+    public function __invoke(Request $request): View|RedirectResponse
     {
         $shopCategories = Category::query()
             ->where('is_active', true)
@@ -42,6 +45,12 @@ class CollectionController extends Controller
             ? $activeCategorySlug
             : null;
         $activeCategory = $singleSlug ? $shopCategories->firstWhere('slug', $singleSlug) : null;
+        if ($singleSlug && ! $activeCategory && Schema::hasTable('slug_redirects')) {
+            $target = SlugRedirect::target('category', $singleSlug);
+            if (is_string($target) && $target !== '' && $target !== $singleSlug) {
+                return redirect()->route('collections', ['cat' => $target], 301);
+            }
+        }
         $defaultBlurb = 'Browse the live Quick Bazar catalog. Filter by department, price, rating, and availability, then add verified products to your bag.';
 
         return view('collections', [
