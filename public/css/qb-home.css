@@ -538,25 +538,19 @@ body.qh-home .qh-news h2,
     text-transform: uppercase;
 }
 .qh-deals-banner-stage {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
     flex: 1;
-    min-height: 16rem;
-    padding: 0.85rem 0.85rem 0.4rem;
-    background:
-        radial-gradient(circle at 50% 18%, rgba(0, 84, 240, 0.08), transparent 58%),
-        linear-gradient(180deg, #f5f8ff 0%, #fff 70%);
+    aspect-ratio: 3 / 4;
+    min-height: 18rem;
+    overflow: hidden;
+    background: #f6e7c4;
 }
 .qh-deals-banner-stage img {
-    position: static;
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 26rem;
-    object-fit: contain;
-    object-position: center;
-    filter: drop-shadow(0 16px 28px rgba(0, 57, 181, 0.16));
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
 }
 .qh-deals-banner-copy {
     display: grid;
@@ -588,14 +582,19 @@ body.qh-home .qh-news h2,
     font-size: 0.82rem;
 }
 .qh-deals-grid .lv2-product-media {
-    background: #fff;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    background: #f4f7fb;
     border: 1px solid #e7eef8;
 }
 .qh-deals-grid .lv2-product .lv2-product-media img,
 .qh-deals-grid .lv2-card-photo {
-    object-fit: contain;
-    background: #fff;
-    padding: 0.55rem;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background: #f4f7fb;
+    padding: 0;
 }
 .qh-deals-grid .lv2-product:hover .lv2-card-photo {
     transform: none;

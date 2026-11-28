@@ -36,7 +36,7 @@ class="lumiere-v2 qh-home bg-[#f4f7f6] text-gray-800 font-sans antialiased min-h
 @endpush
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/qb-home.css') }}?v=2026112803">
+<link rel="stylesheet" href="{{ asset('css/qb-home.css') }}?v=2026112805">
 @endpush
 
 @section('content')
@@ -124,7 +124,7 @@ class="lumiere-v2 qh-home bg-[#f4f7f6] text-gray-800 font-sans antialiased min-h
         @php
             $spot = $dealProducts[0] ?? [];
             $spotName = (string) ($dealBanner['title'] ?? $spot['name'] ?? 'Weekly spotlight');
-            $spotImage = $dealBanner['image_url'] ?? ($spot['image_url'] ?? $placeholder);
+            $spotImage = asset('images/deals-week-banner.jpg');
             $spotUrl = $dealBanner['url'] ?? ($spot['url'] ?? '/collections');
             $spotSave = (int) ($spot['save_percent'] ?? 0);
             $spotPrice = trim((string) ($spot['price'] ?? ''));
@@ -134,7 +134,7 @@ class="lumiere-v2 qh-home bg-[#f4f7f6] text-gray-800 font-sans antialiased min-h
             <a class="qh-deals-banner" href="{{ url($spotUrl) }}">
                 <span class="qh-deals-banner-flag">{{ $spotSave > 0 ? 'Save '.$spotSave.'%' : 'This week' }}</span>
                 <span class="qh-deals-banner-stage">
-                    <img src="{{ $spotImage ?: $placeholder }}" alt="{{ $spotName }}" width="720" height="960" loading="lazy" decoding="async">
+                    <img src="{{ $spotImage }}" alt="{{ $spotName }}" width="900" height="1200" loading="lazy" decoding="async">
                 </span>
                 <span class="qh-deals-banner-copy">
                     <small>{{ $dealBanner['kicker'] ?? 'Deal of the week' }}</small>
