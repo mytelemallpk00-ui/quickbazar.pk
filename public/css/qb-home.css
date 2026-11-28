@@ -584,6 +584,89 @@ body.qh-home .qh-news h2,
     font-weight: 600;
     font-size: 0.82rem;
 }
+.qh-deals-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+}
+.qh-deals-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1rem 1rem 1.05rem;
+    border: 1px solid #d6e4ff;
+    border-radius: 1rem;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(0, 84, 240, 0.1), transparent 46%),
+        #fff;
+}
+.qh-deals-aside h3 {
+    margin: 0.15rem 0 0;
+    color: #12312c;
+    font-size: 1.15rem;
+    line-height: 1.25;
+}
+.qh-deals-steps {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.qh-deals-steps li {
+    display: grid;
+    grid-template-columns: 1.7rem 1fr;
+    gap: 0.65rem;
+    align-items: start;
+}
+.qh-deals-steps span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 999px;
+    background: #0054F0;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+.qh-deals-steps strong {
+    display: block;
+    color: #12312c;
+    font-size: 0.92rem;
+}
+.qh-deals-steps small {
+    display: block;
+    margin-top: 0.12rem;
+    color: #5d726c;
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+.qh-deals-aside-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+.qh-deals-aside-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.3rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: #0039B5;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+.qh-deals-aside-links a:last-child {
+    border: 1px solid #c5d7ff;
+    background: #fff;
+    color: #0039B5;
+}
 .qh-deals-grid .lv2-product-media {
     aspect-ratio: 1 / 1;
     height: auto;
@@ -660,9 +743,12 @@ body.qh-home .qh-deals-grid h3 { color: #12312c; font-size: 0.95rem; line-height
 @media (min-width: 900px) {
     .qh-hero { grid-template-columns: 1.3fr 0.7fr; align-items: center; padding: 2.4rem; }
     .qh-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .qh-deals { grid-template-columns: minmax(16rem, 0.85fr) 2.2fr; align-items: start; }
-    .qh-deals-banner { min-height: 0; align-self: start; }
+    .qh-deals { grid-template-columns: minmax(16rem, 0.85fr) 2.2fr; align-items: stretch; }
+    .qh-deals-side { height: 100%; }
+    .qh-deals-banner { flex: 0 0 auto; min-height: 0; }
     .qh-deals-banner-stage { aspect-ratio: 3 / 4; }
+    .qh-deals-aside { flex: 1; justify-content: space-between; }
+    .qh-deals-steps { flex: 1; align-content: space-evenly; }
     .qh-deals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 

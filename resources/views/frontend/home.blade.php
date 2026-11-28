@@ -36,7 +36,7 @@ class="lumiere-v2 qh-home bg-[#f4f7f6] text-gray-800 font-sans antialiased min-h
 @endpush
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/qb-home.css') }}?v=2026112807">
+<link rel="stylesheet" href="{{ asset('css/qb-home.css') }}?v=2026112808">
 @endpush
 
 @section('content')
@@ -132,6 +132,7 @@ class="lumiere-v2 qh-home bg-[#f4f7f6] text-gray-800 font-sans antialiased min-h
             $spotOld = trim((string) ($spot['old_price'] ?? ''));
         @endphp
         <div class="qh-deals">
+            <div class="qh-deals-side">
             <a class="qh-deals-banner" href="{{ url($spotUrl) }}">
                 <span class="qh-deals-banner-flag">{{ $spotSave > 0 ? 'Save '.$spotSave.'%' : 'This week' }}</span>
                 <span class="qh-deals-banner-stage">
@@ -148,6 +149,44 @@ class="lumiere-v2 qh-home bg-[#f4f7f6] text-gray-800 font-sans antialiased min-h
                     @endif
                 </span>
             </a>
+            <aside class="qh-deals-aside" aria-label="How your order arrives">
+                <div>
+                    <p class="qh-kicker">With every deal</p>
+                    <h3>How your order arrives</h3>
+                </div>
+                <ol class="qh-deals-steps">
+                    <li>
+                        <span>1</span>
+                        <div>
+                            <strong>Cash on delivery</strong>
+                            <small>Pay when the parcel reaches your door.</small>
+                        </div>
+                    </li>
+                    <li>
+                        <span>2</span>
+                        <div>
+                            <strong>Packed from genuine stock</strong>
+                            <small>The same products listed on this page, sealed for dispatch.</small>
+                        </div>
+                    </li>
+                    <li>
+                        <span>3</span>
+                        <div>
+                            <strong>Tracked across Pakistan</strong>
+                            <small>Follow the shipment from our warehouse to your city.</small>
+                        </div>
+                    </li>
+                </ol>
+                <div class="qh-deals-aside-links">
+                    <a href="{{ route('track-order') }}">Track an order</a>
+                    @if (! empty($whatsappUrl))
+                        <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+                    @else
+                        <a href="{{ route('help') }}">Help &amp; returns</a>
+                    @endif
+                </div>
+            </aside>
+            </div>
             <div class="qh-deals-panel">
                 <div class="qh-deals-timer">
                     <span>Offer ends in</span>
