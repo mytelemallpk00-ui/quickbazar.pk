@@ -660,8 +660,8 @@ body.qh-home .qh-deals-grid h3 { color: #12312c; font-size: 0.95rem; line-height
 @media (min-width: 900px) {
     .qh-hero { grid-template-columns: 1.3fr 0.7fr; align-items: center; padding: 2.4rem; }
     .qh-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .qh-deals { grid-template-columns: minmax(14rem, 0.72fr) 2.2fr; align-items: stretch; }
-    .qh-deals-banner { min-height: 100%; }
+    .qh-deals { grid-template-columns: minmax(16rem, 0.85fr) 2.2fr; align-items: start; }
+    .qh-deals-banner { min-height: 0; align-self: start; }
     .qh-deals-banner-stage { aspect-ratio: 3 / 4; }
     .qh-deals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
