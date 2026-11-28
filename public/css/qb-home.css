@@ -540,17 +540,20 @@ body.qh-home .qh-news h2,
 .qh-deals-banner-stage {
     display: block;
     flex: 1;
-    aspect-ratio: 3 / 4;
-    min-height: 18rem;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
     overflow: hidden;
-    background: #f6e7c4;
+    background: #f4f7fb;
 }
+.qh-deals-banner-stage picture,
 .qh-deals-banner-stage img {
     display: block;
     width: 100%;
     height: 100%;
+}
+.qh-deals-banner-stage img {
     object-fit: cover;
-    object-position: center top;
+    object-position: center;
 }
 .qh-deals-banner-copy {
     display: grid;
@@ -591,10 +594,10 @@ body.qh-home .qh-news h2,
 .qh-deals-grid .lv2-card-photo {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
-    background: #f4f7fb;
-    padding: 0;
+    background: #fff;
+    padding: 0.45rem;
 }
 .qh-deals-grid .lv2-product:hover .lv2-card-photo {
     transform: none;
@@ -657,8 +660,9 @@ body.qh-home .qh-deals-grid h3 { color: #12312c; font-size: 0.95rem; line-height
 @media (min-width: 900px) {
     .qh-hero { grid-template-columns: 1.3fr 0.7fr; align-items: center; padding: 2.4rem; }
     .qh-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .qh-deals { grid-template-columns: minmax(12rem, 0.78fr) 2.2fr; align-items: stretch; }
+    .qh-deals { grid-template-columns: minmax(14rem, 0.72fr) 2.2fr; align-items: stretch; }
     .qh-deals-banner { min-height: 100%; }
+    .qh-deals-banner-stage { aspect-ratio: 3 / 4; }
     .qh-deals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -678,12 +682,21 @@ body.qh-home .qh-deals-grid h3 { color: #12312c; font-size: 0.95rem; line-height
 .qh-grid--shop .lv2-old { white-space: nowrap; }
 body.qh-home .qh-grid--shop h3 { color: #12312c; font-size: 1rem; line-height: 1.3; }
 @media (max-width: 639px) {
+    .qh-head, .qh-deals-head { align-items: flex-start; }
+    .qh-head h2, .qh-deals-head h2 { min-width: 0; overflow-wrap: anywhere; }
+    .qh-grid--shop .lv2-card-actions,
+    .qh-deals-grid .lv2-card-actions,
+    .qh-shelf-track .lv2-card-actions { grid-template-columns: 1fr; }
     .qh-grid--shop .lv2-card-quick,
-    .qh-grid--shop .lv2-card-actions .lv2-btn-navy {
-        font-size: 0.68rem;
-        white-space: nowrap;
-        padding-left: 0.25rem;
-        padding-right: 0.25rem;
+    .qh-grid--shop .lv2-card-actions .lv2-btn-navy,
+    .qh-deals-grid .lv2-card-quick,
+    .qh-deals-grid .lv2-card-actions .lv2-btn-navy,
+    .qh-shelf-track .lv2-card-quick,
+    .qh-shelf-track .lv2-card-actions .lv2-btn-navy {
+        font-size: 0.72rem;
+        white-space: normal;
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
     }
 }
 

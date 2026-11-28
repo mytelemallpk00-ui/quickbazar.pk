@@ -221,9 +221,14 @@ main {
 @media (max-width: 639px) {
     .qb-topbar { font-size: 11px; }
     .qb-wordmark { font-size: 1.05rem; }
+    .qb-brand-logo { height: 2.6rem; width: auto; max-width: 9.5rem; }
     .qb-footer-news { flex-direction: column; }
     .qb-footer-news button { width: 100%; min-height: 2.75rem; }
-    .qb-nav nav { gap: 0.25rem; }
+    .qb-nav nav { gap: 0.35rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+    .qb-collections { max-width: 11.5rem; font-size: 12px; padding: 0.45rem 0.6rem; }
+    .qb-collections span { overflow: hidden; text-overflow: ellipsis; }
+    .qb-nav-link, .qb-nav-hot { padding: 0 0.65rem; font-size: 12px; }
+    .qb-footer .qb-brand-logo { height: 2.8rem; max-width: 12rem; }
 }
 .qb-marquee {
     overflow: hidden;

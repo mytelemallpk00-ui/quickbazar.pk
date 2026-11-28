@@ -459,6 +459,9 @@ body.lumiere-v2 .qb-search .qb-search-go:hover {
 
 @media (max-width: 639px) {
     .lv2-catalog-main .lv2-grid-4 { grid-template-columns: 1fr 1fr; }
+    .lv2-product { padding: 0.65rem; border-radius: 1rem; }
+    .lv2-card-actions { grid-template-columns: 1fr; }
+    .lv2-product h3, .lv2-product h3 a { overflow-wrap: anywhere; }
 }
 
 .lv2-product {
@@ -487,9 +490,12 @@ body.lumiere-v2 .qb-search .qb-search-go:hover {
     width: 100%;
     height: 100%;
     aspect-ratio: 1 / 1;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
     border-radius: 0;
-    background: #f4f1ea;
+    background: #fff;
+    padding: 0.4rem;
+    box-sizing: border-box;
     transition: transform 0.5s ease, opacity 0.35s ease;
 }
 
@@ -604,7 +610,11 @@ body.lumiere-v2 .qb-search .qb-search-go:hover {
 .sp-qv-media img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+    padding: 0.4rem;
+    box-sizing: border-box;
 }
 
 .sp-qv-cat {
