@@ -81,9 +81,15 @@ body.lumiere-v2 .qb-kicker {
 }
 
 body.lumiere-v2 .qb-search {
-    border: 2px solid rgba(11, 19, 43, 0.1);
-    background: #f9fafb;
+    border: 2px solid #0054F0;
+    background: #f3f7ff;
     border-radius: 0.85rem;
+    box-shadow: 0 0 0 4px rgba(0, 84, 240, 0.12);
+}
+body.lumiere-v2 .qb-search:focus-within {
+    border-color: #F02424;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(240, 36, 36, 0.16);
 }
 
 body.lumiere-v2 .qb-search .qb-search-go:hover {

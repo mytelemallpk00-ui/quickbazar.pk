@@ -16,6 +16,7 @@ use App\Http\Controllers\NewsletterSubscribeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StoreSearchController;
 use App\Http\Controllers\ProductReviewController;
 use Illuminate\Support\Facades\Route;
 
@@ -43,6 +44,9 @@ Route::middleware('web')->group(function (): void {
     Route::get('/', HomeController::class)->name('home');
 
     Route::get('/collections', CollectionController::class)->name('collections');
+    Route::get('/api/search', StoreSearchController::class)
+        ->middleware('throttle:60,1')
+        ->name('store.search');
     Route::get('/shop/{landing:slug}', \App\Http\Controllers\ProgrammaticSeoLandingController::class)
         ->name('pseo.show');
 

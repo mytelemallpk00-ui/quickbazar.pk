@@ -284,8 +284,13 @@ window.CATALOG_PAGE = {
 
             document.getElementById('price-slider-value').innerText = BeautageMoney.format(maxPrice);
 
+            const catalogQuery = (new URLSearchParams(window.location.search).get('q') || '').trim().toLowerCase();
             let filtered = products.filter(p => {
                 if (! productMatchesCatalogCategory(p, selectedCat)) return false;
+                if (catalogQuery) {
+                    const blob = [p.name, p.short, p.desc, p.category].join(' ').toLowerCase();
+                    if (blob.indexOf(catalogQuery) === -1) return false;
+                }
                 if(p.price > maxPrice) return false;
                 if(p.rating < minRating) return false;
                 if(inStockOnly && !p.inStock) return false;
@@ -309,7 +314,11 @@ window.CATALOG_PAGE = {
 
             try {
                 const url = new URL(window.location.href);
+                const keptQuery = new URLSearchParams(window.location.search).get('q');
                 url.search = '';
+                if (keptQuery) {
+                    url.searchParams.set('q', keptQuery);
+                }
                 if (selectedCat && selectedCat !== 'all') {
                     url.searchParams.set('cat', selectedCat);
                 }

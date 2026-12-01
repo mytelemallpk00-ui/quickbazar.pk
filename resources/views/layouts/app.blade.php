@@ -7,7 +7,7 @@
     @php
         use App\Support\StorefrontAssets;
         $storefrontCss = StorefrontAssets::compiledStylesheet();
-        $storefrontCssVersion = '2026112806';
+        $storefrontCssVersion = '2026120101';
         $supportEmail = \App\Support\SiteSettings::get('support_email', 'support@quickbazar.pk');
         if (! is_string($supportEmail) || $supportEmail === '' || str_contains(strtolower($supportEmail), 'beautage')) {
             $supportEmail = 'support@quickbazar.pk';
@@ -111,7 +111,7 @@
                             <option value="{{ $searchCategory->slug }}">{{ $searchCategory->displayNavLabel() }}</option>
                             @endforeach
                         </select>
-                        <input type="text" id="main-search-input" placeholder="Search for serums, sunblocks, cleansers, multivitamins" autocomplete="off">
+                        <input type="search" id="main-search-input" placeholder="Search for serums, sunblocks, cleansers, multivitamins" autocomplete="off" enterkeyhint="search" data-search-url="{{ route('store.search') }}" data-shop-url="{{ route('collections') }}">
                         <button id="clear-search" class="hidden px-2 text-slate-400" type="button" aria-label="Clear search">
                             <i data-lucide="x" class="h-4 w-4"></i>
                         </button>
@@ -119,7 +119,7 @@
                             <i data-lucide="search" class="h-4 w-4"></i>
                         </button>
                     </div>
-                    <div id="search-results" class="absolute left-0 right-0 top-full z-50 mt-2 hidden overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-xl"></div>
+                    <div id="search-results" class="qb-search-results hidden"></div>
                 </div>
 
                 <div class="ml-auto flex items-center gap-1 sm:gap-2">
@@ -165,11 +165,12 @@
 
             <div id="mobile-search-container" class="relative mt-3 lg:hidden">
                 <div class="qb-search">
-                    <input type="text" id="mobile-search-input" placeholder="Search products, brands, categories" autocomplete="off">
+                    <input type="search" id="mobile-search-input" placeholder="Search products, brands, categories" autocomplete="off" enterkeyhint="search">
                     <button class="qb-search-go" type="button" aria-label="Search">
                         <i data-lucide="search" class="h-4 w-4"></i>
                     </button>
                 </div>
+                <div id="mobile-search-results" class="qb-search-results hidden"></div>
             </div>
         </div>
     </header>
@@ -293,6 +294,7 @@
 <script src="{{ asset('js/beautage-recently-viewed.js') }}?v=2026110823" defer></script>
 <script src="{{ asset('js/beautage-header-nav.js') }}?v=2026110804" defer></script>
 <script src="{{ asset('js/beautage-chrome.js') }}?v=2026110804" defer></script>
+<script src="{{ asset('js/beautage-search.js') }}?v=2026120101" defer></script>
 @php
     $liveChatEnabled = \App\Support\LiveChatSettings::isEnabled();
 @endphp
